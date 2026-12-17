@@ -1,6 +1,6 @@
 # Documentação do Projeto: Dez Mil Dias — A Vida de Miyamoto Musashi
 
-Bem-vindo à documentação oficial do design e da arquitetura técnica de **“Dez Mil Dias: A Vida de Miyamoto Musashi”**, um protótipo jogável em 2D desenvolvido em **Godot Engine 4** para a Prova de Aptidão Profissional (PAP) do Curso Profissional de Técnico de Gestão e Programação de Sistemas Informáticos (ESBN).
+Bem-vindo à documentação oficial do design e da arquitetura técnica de **“Dez Mil Dias: A Vida de Miyamoto Musashi”**, um protótipo jogável em 2D desenvolvido em **GameMaker** com **GameMaker Language (GML)** para a Prova de Aptidão Profissional (PAP) do Curso Profissional de Técnico de Gestão e Programação de Sistemas Informáticos (ESBN).
 
 ---
 
@@ -16,7 +16,7 @@ Os documentos estão organizados de forma modular na pasta `docs/`:
 2. **[02. Design Visual e Estilo Artístico](02_design_visual_e_arte.md)**
    - Estilo Pixel Art feudal japonês inspirado em *First Cut: Samurai Duel* e *Katana ZERO*.
    - Proporções corporais (semi-realistas de 5 a 6 cabeças, ~35px de altura real).
-   - Paleta de cores, iluminação dinâmica (`CanvasModulate`) e efeitos de clima.
+   - Paleta de cores, iluminação dinâmica (camadas de cor) e efeitos de clima.
    - Arte tradicional *Sumi-e* (tinta da China) para interfaces e Códex.
 
 3. **[03. Sistema de Câmara e Abordagem Híbrida](03_sistema_de_camera_hibrido.md)**
@@ -31,16 +31,16 @@ Os documentos estão organizados de forma modular na pasta `docs/`:
    - Sistema de *Parry*, combos, esquivas (*dash*) e opções de impacto e física.
 
 5. **[05. Narrativa, NPCs, Cutscenes e Códex Histórico](05_narrativa_npcs_e_codex.md)**
-   - Sistema de interação com NPCs (`Area2D` e balão `[E]`).
+   - Sistema de interação com NPCs (distância e balão `[E]`).
    - Caixa de diálogo estilo *Visual Novel* com retratos de personagens.
    - Estrutura de dados em ficheiros `JSON` (`dialogos.json` e `codex.json`).
-   - Cutscenes *In-Engine* com `AnimationPlayer` e Cutscenes estilo pergaminho.
+   - Cutscenes *In-Engine* com Sequências e Cutscenes estilo pergaminho.
    - Códex Histórico tripartido: Documentado, Lenda e Ficção do Jogo.
 
-6. **[06. Arquitetura Técnica em Godot 4](06_arquitetura_godot4.md)**
-   - Organização de pastas (`scenes/`, `scripts/`, `assets/`, `data/`).
+6. **[06. Arquitetura Técnica em GameMaker](06_arquitetura_gamemaker.md)**
+   - Organização de pastas (`rooms/`, `objects/`, `scripts/`, `datafiles/`).
    - Máquina de Estados Finita (`StateMachine`) para controlo de estados do jogador e inimigos.
-   - Nó Global (`GameManager` / *Autoload*) para persistência de dados.
+   - Objeto persistente (`obj_game_manager`) para persistência de dados.
 
 7. **[07. Guia Técnico de Assets e Sprites](07_guia_de_assets.md)**
    - Mapeamento de todos os ficheiros descarregados em `assets/sprites/`.

@@ -36,7 +36,7 @@ A **Abordagem Híbrida** resolve os dois problemas com elegância e eleva signif
 * **Mecânicas Ativas:**
   - Movimentação suave com as teclas `W`, `A`, `S`, `D` ou setas.
   - Colisões com casas, pontes de madeira, cercas e árvores.
-  - Aproximação de NPCs (com nó `Area2D`): quando o jogador se aproxima, surge um indicador visual `[E] Falar`.
+  - Aproximação de NPCs (por distância): quando o jogador se aproxima, surge um indicador visual `[E] Falar`.
   - Investigação de pontos de interesse (ex: aviso de duelo no poste de madeira do templo).
 * **Vantagem de Animação:** O Musashi precisa apenas de animações simples de caminhada (4 direções) e interação, sem necessidade de ataques complexos nesta vista.
 
@@ -45,8 +45,8 @@ A **Abordagem Híbrida** resolve os dois problemas com elegância e eleva signif
 ## 4. Modo 2: Duelos Históricos (Vista Lateral 2D)
 * **Objetivo:** Viver o confronto decisivo e a tensão do corte único.
 * **Mecânicas Ativas:**
-  - Controlos de duelo: Ataque rápido, ataque forte, defesa/parry (`Botão Direito` ou `K`), esquiva lateral (`Shift` ou `Espaço`).
-  - Câmara Dinâmica (`Camera2D`):
+  - Controlos de duelo: Ataque rápido, ataque forte, defesa/parry (`Botão Direito` ou `L`), esquiva lateral (`Shift` ou `Espaço`).
+  - Câmara Dinâmica (`view_camera[0]`):
     - Inicia afastada, enquadrando os dois espadachins.
     - Faz zoom suave quando a distância entre os adversários diminui (*tensão de proximidade*).
     - Pequeno congelamento dramático de 0.1s (*hit stop*) e tremor de câmara (*screen shake*) quando a katana atinge o alvo.
@@ -62,5 +62,5 @@ A passagem do Modo de Exploração para o Modo de Duelo ocorre quando o jogador 
    - O ecrã é cortado por um traço preto de tinta da China (*Sumi-e*).
    - Surge o texto histórico com o nome e a escola do oponente:  
      *“1596 — Duelo no Santuário de Hirafuku: Arima Kihei (Escola Shintō-ryū)”*.
-3. **Carregamento da Cena:** O Godot troca da cena da aldeia (`village.tscn`) para a arena lateral do duelo (`duel_arima.tscn`).
+3. **Mudança de room:** Depois de guardar a posição de Musashi e cobrir o ecrã, o controlador chama `room_goto(rm_duel_arima)`. A exploração decorre em `rm_village`.
 4. **Regresso pós-duelo:** Concluído o duelo, o ecrã volta à exploração, o estado da história avança e a nova entrada é arquivada no Códex.

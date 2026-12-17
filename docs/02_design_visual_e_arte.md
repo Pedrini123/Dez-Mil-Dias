@@ -26,8 +26,8 @@ Para garantir coerência visual milimétrica, os personagens foram aferidos na m
 
 ## 3. Resolução Interna e Grid de Cenários
 * **Resolução Base:** Viewport de **320x180** píxeis (ou 480x270).
-* **Escala Automática no Godot 4:**
-  - Modo `canvas_items` ou `viewport` com filtro *Nearest* (*Pixel Perfect*).
+* **Escala Automática no GameMaker:**
+  - Usar uma câmara de 320 × 180 e desativar a interpolação de texturas com `gpu_set_texfilter(false)` para manter os píxeis nítidos.
   - Escala com nitidez sem distorção para 1280x720 (4x) e 1920x1080 (6x Full HD).
 * **Escala do Mundo:**
   - O chão ocupa a base do ecrã (30 a 40 píxeis).
@@ -37,9 +37,9 @@ Para garantir coerência visual milimétrica, os personagens foram aferidos na m
 
 ## 4. Iluminação Dinâmica e Atmosfera Feudal
 
-Em vez de criar dezenas de cenários desenhados à mão, utilizamos o sistema de iluminação 2D do Godot 4 (`CanvasModulate`, luzes pontuais `PointLight2D` e partículas `GPUParticles2D`):
+A iluminação será criada com uma camada de cor semitransparente sobre o cenário. A opacidade e a cor mudam com a hora do dia. Luzes locais e partículas reforçam a atmosfera sem afetar a interface desenhada no evento Draw GUI.
 
-| Atmosfera | Iluminação no Godot | Efeito Narrativo no Jogo |
+| Atmosfera | Iluminação no GameMaker | Efeito Narrativo no Jogo |
 | :--- | :--- | :--- |
 | **Manhã Clara** | Luz solar suave, ligeira névoa matinal. | Fase de exploração pacífica da aldeia e treino inicial. |
 | **Pôr do Sol (*Golden Hour*)** | Tonalidade alaranjada/dourada com sombras compridas. | Momento tenso antes do primeiro duelo contra Arima Kihei. |
@@ -55,6 +55,6 @@ Em vez de criar dezenas de cenários desenhados à mão, utilizamos o sistema de
 2. **Faíscas de Defesa (*Parry Sparks*):**
    - Partículas douradas e brancas na ponta de contacto das duas lâminas quando um golpe é aparado com sucesso.
 3. **Sangue e Finalizações:**
-   - Efeito em leque com partículas de sangue (`CPUParticles2D`).
+   - Efeito em leque com partículas de sangue (sistema de partículas do GameMaker).
    - Manchas estáticas no solo (*blood decals*) que permanecem após o término do golpe letal.
    - Reação sóbria e dramática: o adversário derrotado cai de joelhos e larga a espada, mantendo a honra e o respeito característicos da época.

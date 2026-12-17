@@ -40,7 +40,7 @@ Ao contrário de jogos de fantasia ou *hack and slash* onde os inimigos recebem 
 
 ---
 
-## 4. Máquina de Estados do Combate (FSM em GDScript)
+## 4. Máquina de Estados do Combate (FSM em GML)
 O lutador opera com base numa Máquina de Estados Finita para prevenir bugs e sobreposição de animações:
 
 ```

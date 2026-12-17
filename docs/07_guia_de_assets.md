@@ -1,16 +1,16 @@
 # 07. Guia Técnico de Assets e Sprites
 
-Este documento serve como mapa de referência para a configuração de todas as *sprite sheets* no Godot 4 (definindo o número de frames horizontais e a resolução de cada animação).
+As tabelas indicam as dimensões de referência para importar as tiras de animação no editor de sprites do GameMaker. Cada frame corresponde a uma subimagem. A origem deve coincidir com o ponto de apoio dos pés em todas as poses.
 
 ---
 
 ## 1. Miyamoto Musashi (Protagonista — Side-View)
-* **Caminho da Pasta:** `res://assets/sprites/musashi/`
+* **Originais:** `assets/sprites/Mushashi/`. Os nomes e as dimensões da tabela são objetivos de preparação. Recortar as poses, uniformizar a escala e exportar PNG com transparência antes de importar como `spr_musashi_idle`, `spr_musashi_run`, etc.
 * **Altura Padrão do Canvas:** 96 píxeis
 * **Altura Real da Personagem:** ~34 píxeis
 * **Ponto de Ancoragem (*Offset / Pivot*):** Centrado na base dos pés (`Bottom-Center`).
 
-| Ficheiro PNG | Resolução Total | Frames (`Hframes`) | Dimensão de Cada Frame | Descrição da Animação |
+| Ficheiro PNG | Resolução Total | Subimagens | Dimensão de Cada Frame | Descrição da Animação |
 | :--- | :--- | :--- | :--- | :--- |
 | `idle.png` | 480 x 96 | 5 | 96 x 96 | Respiração e postura de guarda inicial |
 | `run.png` | 768 x 96 | 8 | 96 x 96 | Corrida com katana embainhada/segura |
@@ -28,11 +28,11 @@ Este documento serve como mapa de referência para a configuração de todas as 
 ---
 
 ## 2. Arima Kihei (Rival do Duelo 1 — Side-View)
-* **Caminho da Pasta:** `res://assets/sprites/arima_kihei/`
+* **Caminho da Pasta:** `assets/sprites/arima_kihei/`
 * **Altura Padrão do Canvas:** 44 píxeis
 * **Altura Real da Personagem:** ~35 píxeis
 
-| Ficheiro PNG | Resolução Total | Frames (`Hframes`) | Dimensão de Cada Frame | Descrição |
+| Ficheiro PNG | Resolução Total | Subimagens | Dimensão de Cada Frame | Descrição |
 | :--- | :--- | :--- | :--- | :--- |
 | `idle.png` | 500 x 44 | 5 | 100 x 44 | Guarda baixa e paciente |
 | `run.png` | 700 x 44 | 7 | 100 x 44 | Avanço rápido em direção ao jogador |
@@ -49,11 +49,11 @@ Este documento serve como mapa de referência para a configuração de todas as 
 ---
 
 ## 3. Akiyama (Rival do Duelo 2 — Side-View)
-* **Caminho da Pasta:** `res://assets/sprites/akiyama/`
+* **Caminho da Pasta:** `assets/sprites/akiyama/`
 * **Altura Padrão do Canvas:** 84 píxeis
 * **Altura Real da Personagem:** ~34 píxeis
 
-| Ficheiro PNG | Resolução Total | Frames (`Hframes`) | Dimensão de Cada Frame | Descrição |
+| Ficheiro PNG | Resolução Total | Subimagens | Dimensão de Cada Frame | Descrição |
 | :--- | :--- | :--- | :--- | :--- |
 | `idle.png` | 424 x 84 | 4 | 106 x 84 | Postura alta imponente |
 | `run.png` | 848 x 84 | 8 | 106 x 84 | Movimento de pés ágil |
@@ -65,12 +65,12 @@ Este documento serve como mapa de referência para a configuração de todas as 
 ---
 
 ## 4. Cenários Feudais (Backgrounds e Camadas Parallax)
-* **Caminho da Pasta:** `res://assets/sprites/cenarios/`
+* **Caminho da Pasta:** `assets/sprites/cenarios/`
 * **Resolução Padrão de Todos os Ficheiros:** **353 x 180 píxeis**
 
 | Ficheiro | Descrição e Utilização |
 | :--- | :--- |
-| `sky.png` | Fundo de céu estático (primeira camada do `ParallaxBackground`). |
+| `sky.png` | Fundo de céu estático (primeira camada de fundo da room). |
 | `clouds.png` | Nuvens lentas em deslocamento contínuo. |
 | `fuji.png` | Silhueta do Monte Fuji à distância. |
 | `mountain_back.png`, `mountain_middle.png`, `mountain_front.png` | Camadas de relevo com efeito de profundidade. |
@@ -82,6 +82,6 @@ Este documento serve como mapa de referência para a configuração de todas as 
 ---
 
 ## 5. NPCs (Aldeões e Figurantes)
-* **Caminho da Pasta:** `res://assets/sprites/npcs/`
+* **Caminho da Pasta:** `assets/sprites/npcs/`
 * `npc.png`: Ilustração isolada de camponês (29 x 28 píxeis).
 * `npc_spritesheet.png`: Conjunto com 16 variações de animação (464 x 28 píxeis, 16 frames de 29 x 28 píxeis).

@@ -3,7 +3,7 @@
 ## 1. Identificação do Projeto
 * **Título Oficial:** *Dez Mil Dias: A Vida de Miyamoto Musashi*
 * **Género:** Jogo 2D de Ação, Duelos e Narrativa Histórica (Abordagem Híbrida: Exploração Top-Down + Duelos Laterais)
-* **Motor de Jogo:** Godot Engine 4.x (GDScript)
+* **Motor de Jogo:** GameMaker (GML)
 * **Plataforma Alvo:** Windows (.exe)
 * **Enquadramento:** Prova de Aptidão Profissional (PAP) — Curso Profissional de Técnico de Gestão e Programação de Sistemas Informáticos (Ano Letivo 2025/2026 / 2026/2027)
 * **Autor:** Pedro Moreira Fernandes

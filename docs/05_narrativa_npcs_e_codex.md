@@ -7,9 +7,9 @@ O objetivo primordial de *Dez Mil Dias* é proporcionar uma experiência onde o 
 
 ## 2. Sistema de Diálogos com NPCs
 
-### Mecânica de Interação no Godot 4:
-1. **Deteção com `Area2D`:** Cada NPC possui uma área de colisão circular.
-2. **Sinal Visual:** Quando o Musashi entra na área (`body_entered`), surge suavemente um balão sobre o NPC: `[E] Falar`.
+### Mecânica de Interação no GameMaker:
+1. **Deteção por distância:** No evento Step, o NPC compara a distância até Musashi com o raio de interação através de `point_distance`.
+2. **Sinal visual:** Dentro desse raio, o NPC apresenta o balão `[E] Falar` no evento Draw. Ao sair do alcance, o balão desaparece.
 3. **Bloqueio de Estado:** Ao pressionar `E`, o jogo entra no estado `DIALOGUE`, pausando o movimento livre do jogador.
 4. **Interface Estilo Visual Novel:**
    - Caixa de texto em madeira escura na parte inferior.
@@ -22,12 +22,14 @@ O objetivo primordial de *Dez Mil Dias* é proporcionar uma experiência onde o 
 ## 3. Estrutura de Dados em Ficheiros JSON
 Para manter o projeto modular e demonstrar competências de gestão de dados na PAP, todos os textos e diálogos são guardados em ficheiros `JSON` independentes:
 
-### Exemplo de Estrutura: `data/dialogos.json`
+O campo `retrato` contém o nome de um sprite do projeto. O gestor de diálogo resolve esse nome com `asset_get_index` e verifica se o sprite existe antes de o desenhar.
+
+### Exemplo de Estrutura: `datafiles/dialogos.json`
 ```json
 {
   "monge_dorinbo": {
     "nome": "Monge Dorinbo (Tio de Musashi)",
-    "retrato": "res://assets/ui/portraits/dorinbo.png",
+    "retrato": "spr_retrato_dorinbo",
     "falas": [
       "Bennosuke... o treino com a espada de madeira não te torna invencível.",
       "Vi o desafio que o guerreiro Arima Kihei afixou no poste do templo. Não deves desafiá-lo por orgulho.",
@@ -36,7 +38,7 @@ Para manter o projeto modular e demonstrar competências de gestão de dados na 
   },
   "aldeao_pescador": {
     "nome": "Pescador da Aldeia",
-    "retrato": "res://assets/ui/portraits/pescador.png",
+    "retrato": "spr_retrato_pescador",
     "falas": [
       "Aquele forasteiro Arima anda armado com uma lança e uma espada curta.",
       "Dizem que viaja de aldeia em aldeia à procura de glória fácil."
@@ -49,8 +51,8 @@ Para manter o projeto modular e demonstrar competências de gestão de dados na 
 
 ## 4. As Cutscenes: Como Contar a História com Eficiência?
 
-### A. Cutscenes "In-Engine" (Com `AnimationPlayer`)
-Sem necessidade de desenhar vídeos externos, o Godot mexe a câmara e os sprites em tempo real:
+### A. Cutscenes com Sequences
+Uma Sequence controla os movimentos das personagens e os efeitos. Durante a sequência, um controlador em GML desloca a câmara e suspende os comandos do jogador.
 * **Entrada do Duelo:**
   1. A câmara desliza da aldeia para o centro do pátio do templo.
   2. Faixas pretas cinemáticas surgem no topo e no fundo.
@@ -74,7 +76,7 @@ O Códex é uma das principais marcas autorais e inovadoras do projeto. Sempre q
    - *Exemplo:* A lenda de que Musashi passou anos amarrado a uma árvore pelo monge Takuan para domar a sua agressividade.
 3. 🔵 **FICÇÃO DO JOGO:** Diálogos, NPCs secundários e ligações de jogabilidade criadas expressamente para enriquecer o protótipo.
 
-### Exemplo de Estrutura: `data/codex.json`
+### Exemplo de Estrutura: `datafiles/codex.json`
 ```json
 [
   {
