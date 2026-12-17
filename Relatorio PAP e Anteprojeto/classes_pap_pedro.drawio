@@ -7,26 +7,26 @@
         <mxCell id="1" parent="0" />
 
         <!-- TITULO DO DIAGRAMA -->
-        <mxCell id="title_banner" value="&lt;b&gt;PROJETO PAP: DEZ MIL DIAS - A VIDA DE MIYAMOTO MUSASHI&lt;/b&gt;&lt;br&gt;&lt;i&gt;Diagrama de Classes Estrutural do Sistema (Godot Engine 4 / GDScript)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#0f172a;fontColor=#ffffff;fontSize=15;align=center;" vertex="1" parent="1">
+        <mxCell id="title_banner" value="&lt;b&gt;PROJETO PAP: DEZ MIL DIAS - A VIDA DE MIYAMOTO MUSASHI&lt;/b&gt;&lt;br&gt;&lt;i&gt;Diagrama de Classes Estrutural do Sistema (GameMaker / GML)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#0f172a;fontColor=#ffffff;fontSize=15;align=center;" vertex="1" parent="1">
           <mxGeometry x="280" y="15" width="700" height="45" as="geometry" />
         </mxCell>
 
         <!-- 1. GameManager (Singleton) -->
-        <mxCell id="cls_GameManager" value="GameManager&#xa;&lt;&lt;Singleton / Autoload&gt;&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;swimlaneFillColor=#ffffff;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxCell id="cls_GameManager" value="GameManager&#xa;&lt;&lt;Instância persistente&gt;&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=1.5;swimlaneFillColor=#ffffff;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="510" y="90" width="240" height="175" as="geometry" />
         </mxCell>
-        <mxCell id="cls_GameManager_attrs" value="- currentState: GameState&#xa;- currentScene: String&#xa;- playerSpawnPos: Vector2&#xa;- isPaused: bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="cls_GameManager">
+        <mxCell id="cls_GameManager_attrs" value="- currentState: GameState&#xa;- currentRoom: Room&#xa;- playerSpawnPos: Struct&#xa;- isPaused: bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="cls_GameManager">
           <mxGeometry y="32" width="240" height="65" as="geometry" />
         </mxCell>
         <mxCell id="cls_GameManager_div" value="" style="line;strokeWidth=1.2;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#6c8ebf;" vertex="1" parent="cls_GameManager">
           <mxGeometry y="97" width="240" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="cls_GameManager_methods" value="+ change_mode(newScene: String): void&#xa;+ pause_game(): void&#xa;+ save_game(): bool&#xa;+ load_game(): bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="cls_GameManager">
+        <mxCell id="cls_GameManager_methods" value="+ change_mode(newRoom: Room): void&#xa;+ pause_game(): void&#xa;+ save_game(): bool&#xa;+ load_game(): bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="cls_GameManager">
           <mxGeometry y="105" width="240" height="70" as="geometry" />
         </mxCell>
 
         <!-- 2. Entity (Classe Base) -->
-        <mxCell id="cls_Entity" value="Entity&#xa;&lt;&lt;CharacterBody2D&gt;&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=1.5;swimlaneFillColor=#ffffff;fontSize=13;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
+        <mxCell id="cls_Entity" value="Entity&#xa;&lt;&lt;obj_entity&gt;&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=1.5;swimlaneFillColor=#ffffff;fontSize=13;fontFamily=Helvetica;fontColor=#333333;" vertex="1" parent="1">
           <mxGeometry x="190" y="320" width="220" height="175" as="geometry" />
         </mxCell>
         <mxCell id="cls_Entity_attrs" value="# entityId: String&#xa;# maxHealth: int&#xa;# currentHealth: int&#xa;# moveSpeed: float&#xa;# isAlive: bool" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="cls_Entity">
@@ -35,7 +35,7 @@
         <mxCell id="cls_Entity_div" value="" style="line;strokeWidth=1.2;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#666666;" vertex="1" parent="cls_Entity">
           <mxGeometry y="107" width="220" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="cls_Entity_methods" value="+ take_damage(amount: int): void&#xa;+ die(): void&#xa;+ get_position(): Vector2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="cls_Entity">
+        <mxCell id="cls_Entity_methods" value="+ take_damage(amount: int): void&#xa;+ die(): void&#xa;+ get_position(): Struct" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="cls_Entity">
           <mxGeometry y="115" width="220" height="60" as="geometry" />
         </mxCell>
 
@@ -49,7 +49,7 @@
         <mxCell id="cls_PlayerMusashi_div" value="" style="line;strokeWidth=1.2;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;strokeColor=#82b366;" vertex="1" parent="cls_PlayerMusashi">
           <mxGeometry y="93" width="230" height="8" as="geometry" />
         </mxCell>
-        <mxCell id="cls_PlayerMusashi_methods" value="+ move(dir: Vector2): void&#xa;+ attack_light(): void&#xa;+ attack_heavy(): void&#xa;+ execute_parry(): bool&#xa;+ dodge(): void&#xa;+ interact(): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="cls_PlayerMusashi">
+        <mxCell id="cls_PlayerMusashi_methods" value="+ move(dir: Struct): void&#xa;+ attack_light(): void&#xa;+ attack_heavy(): void&#xa;+ execute_parry(): bool&#xa;+ dodge(): void&#xa;+ interact(): void" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="cls_PlayerMusashi">
           <mxGeometry y="101" width="230" height="104" as="geometry" />
         </mxCell>
 
@@ -110,7 +110,7 @@
         </mxCell>
 
         <!-- 8. CodexManager (Singleton) -->
-        <mxCell id="cls_CodexManager" value="CodexManager&#xa;&lt;&lt;Singleton / Autoload&gt;&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#b0e3e6;strokeColor=#0e8088;strokeWidth=1.5;swimlaneFillColor=#ffffff;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxCell id="cls_CodexManager" value="CodexManager&#xa;&lt;&lt;Instância persistente&gt;&gt;" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=32;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;whiteSpace=wrap;fillColor=#b0e3e6;strokeColor=#0e8088;strokeWidth=1.5;swimlaneFillColor=#ffffff;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="930" y="320" width="250" height="175" as="geometry" />
         </mxCell>
         <mxCell id="cls_CodexManager_attrs" value="- codexDataPath: String&#xa;- unlockedEntries: Array&lt;CodexEntry&gt;&#xa;- totalEntriesCount: int" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=8;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;fontSize=11;fontFamily=Helvetica;" vertex="1" parent="cls_CodexManager">
